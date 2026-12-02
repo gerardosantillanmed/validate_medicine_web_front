@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 904 580" width="904" height="580" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Píldoras, cápsulas y cruz médica sobre fondo violeta" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f2fb8"/>
+      <stop offset=".55" stop-color="#4b36c9"/>
+      <stop offset="1" stop-color="#5a3fd8"/>
+    </linearGradient>
+    <radialGradient id="glowPink" cx=".05" cy=".95" r=".35">
+      <stop offset="0" stop-color="#ff8fc8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff8fc8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowLight" cx=".92" cy=".05" r=".3">
+      <stop offset="0" stop-color="#b9a8ff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#b9a8ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCenter" cx=".5" cy=".6" r=".3">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".38"/>
+    </linearGradient>
+    <linearGradient id="crossFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#d9ccff" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="crossInner" cx=".5" cy=".5" r=".6">
+      <stop offset="0" stop-color="#d7c9ff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#9a86ee" stop-opacity=".75"/>
+    </radialGradient>
+
+    <radialGradient id="mint" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#d3fbea"/><stop offset="1" stop-color="#7fd6b4"/>
+    </radialGradient>
+    <radialGradient id="coral" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffb9a6"/><stop offset="1" stop-color="#ef6f66"/>
+    </radialGradient>
+    <radialGradient id="lav" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#e1d8ff"/><stop offset="1" stop-color="#9d8ce6"/>
+    </radialGradient>
+    <linearGradient id="mintTab" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a9f0d6"/><stop offset="1" stop-color="#6fcfb0"/>
+    </linearGradient>
+    <linearGradient id="coralTab" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9d8b"/><stop offset="1" stop-color="#e9625f"/>
+    </linearGradient>
+    <linearGradient id="lavTab" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cfc3ff"/><stop offset="1" stop-color="#8f7de0"/>
+    </linearGradient>
+    <linearGradient id="coralHalf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8f7c"/><stop offset="1" stop-color="#e5565a"/>
+    </linearGradient>
+
+    <clipPath id="capClip"><rect x="-90" y="-48" width="180" height="96" rx="48"/></clipPath>
+
+    <!-- Cápsula de vidrio (180x96) -->
+    <g id="cap">
+      <rect x="-90" y="-48" width="180" height="96" rx="48" fill="url(#glass)" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+      <rect x="-70" y="-38" width="120" height="9" rx="4.5" fill="#fff" fill-opacity=".5"/>
+      <line x1="0" y1="-47" x2="0" y2="47" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+    </g>
+
+    <!-- Esferitas (mitad izquierda de la cápsula) -->
+    <g id="beads">
+      <circle cx="-78" cy="0" r="12"/><circle cx="-56" cy="-22" r="13"/><circle cx="-54" cy="2" r="13"/>
+      <circle cx="-56" cy="26" r="12"/><circle cx="-32" cy="-26" r="13"/><circle cx="-30" cy="-2" r="13"/>
+      <circle cx="-32" cy="22" r="13"/><circle cx="-8" cy="-18" r="12"/><circle cx="-8" cy="8" r="12"/>
+      <circle cx="-76" cy="-24" r="10" opacity=".9"/><circle cx="-78" cy="24" r="10" opacity=".9"/>
+    </g>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="904" height="580" fill="url(#bg)"/>
+  <rect width="904" height="580" fill="url(#glowPink)"/>
+  <rect width="904" height="580" fill="url(#glowLight)"/>
+  <rect width="904" height="580" fill="url(#glowCenter)"/>
+  <g fill="#fff" opacity=".35">
+    <circle cx="195" cy="215" r="3"/><circle cx="640" cy="275" r="2.5"/><circle cx="520" cy="470" r="2"/>
+    <circle cx="735" cy="300" r="5" opacity=".5"/><circle cx="170" cy="395" r="2"/><circle cx="560" cy="130" r="2"/>
+  </g>
+
+  <!-- Cruz central -->
+  <g opacity=".6">
+    <polygon points="413,158 494,158 494,248 582,248 582,329 494,329 494,400 413,400 413,329 326,329 326,248 413,248"
+      fill="url(#crossFill)" stroke="url(#crossFill)" stroke-width="36" stroke-linejoin="round"/>
+  </g>
+  <polygon points="413,176 494,176 494,258 565,258 565,320 494,320 494,383 413,383 413,320 342,320 342,258 413,258"
+    fill="url(#crossInner)" stroke="#fff" stroke-opacity=".5" stroke-width="30" stroke-linejoin="round" opacity=".55"/>
+  <polygon points="413,158 494,158 494,248 582,248 582,329 494,329 494,400 413,400 413,329 326,329 326,248 413,248"
+    fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linejoin="round" transform="translate(0,0)"/>
+
+  <!-- Tabletas -->
+  <g transform="translate(390 72) rotate(-28)">
+    <ellipse cx="0" cy="5" rx="36" ry="33" fill="#5fbf9f"/>
+    <ellipse cx="0" cy="0" rx="36" ry="33" fill="url(#mintTab)"/>
+    <line x1="-30" y1="0" x2="30" y2="0" stroke="#4fb08f" stroke-opacity=".6" stroke-width="2"/>
+  </g>
+  <g transform="translate(521 76) rotate(-25)">
+    <rect x="-48" y="-22" width="96" height="50" rx="24" fill="#d4544f"/>
+    <rect x="-48" y="-28" width="96" height="52" rx="24" fill="url(#coralTab)"/>
+    <line x1="-40" y1="-2" x2="40" y2="-2" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+  </g>
+  <circle cx="237" cy="248" r="37" fill="url(#coral)"/>
+  <ellipse cx="226" cy="233" rx="12" ry="8" fill="#fff" opacity=".35" transform="rotate(-30 226 233)"/>
+  <g transform="translate(143 317) rotate(22)">
+    <ellipse cx="0" cy="8" rx="42" ry="30" fill="#5fbf9f"/>
+    <ellipse cx="0" cy="0" rx="42" ry="30" fill="url(#mintTab)"/>
+  </g>
+  <g transform="translate(435 516) rotate(-18)">
+    <ellipse cx="0" cy="7" rx="45" ry="29" fill="#7f6dd0"/>
+    <ellipse cx="0" cy="0" rx="45" ry="29" fill="url(#lavTab)"/>
+    <line x1="-38" y1="-2" x2="38" y2="-2" stroke="#6a58c4" stroke-opacity=".5" stroke-width="2"/>
+  </g>
+  <g transform="translate(700 462) rotate(-22)">
+    <ellipse cx="0" cy="8" rx="47" ry="28" fill="#7f6dd0"/>
+    <ellipse cx="0" cy="0" rx="47" ry="28" fill="url(#lavTab)"/>
+  </g>
+
+  <!-- Cápsula 1: esferitas menta (arriba izquierda) -->
+  <g transform="translate(282 137) rotate(38)">
+    <use href="#cap"/>
+    <use href="#beads" fill="url(#mint)"/>
+  </g>
+
+  <!-- Cápsula 2: esferitas coral (arriba derecha) -->
+  <g transform="translate(636 130) rotate(-45)">
+    <use href="#cap"/>
+    <use href="#beads" fill="url(#coral)"/>
+  </g>
+
+  <!-- Cápsula 3: transparente (derecha) -->
+  <g transform="translate(731 222) scale(.86)">
+    <use href="#cap"/>
+  </g>
+
+  <!-- Cápsula 4: esferitas lavanda (abajo izquierda) -->
+  <g transform="translate(283 392) rotate(40)">
+    <use href="#cap"/>
+    <use href="#beads" fill="url(#lav)" transform="scale(-1 1)"/>
+  </g>
+
+  <!-- Cápsula 5: mitad coral (abajo derecha) -->
+  <g transform="translate(618 386) rotate(-45) scale(.95)">
+    <use href="#cap"/>
+    <g clip-path="url(#capClip)">
+      <rect x="-90" y="-40" width="90" height="88" fill="url(#coralHalf)"/>
+      <rect x="-70" y="-32" width="50" height="8" rx="4" fill="#fff" opacity=".3"/>
+    </g>
+    <line x1="0" y1="-47" x2="0" y2="47" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+  </g>
+
+  <!-- Cápsula pequeña transparente -->
+  <g transform="translate(232 484) rotate(55) scale(.56)">
+    <use href="#cap"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5MGMxZGM0MS1kZGE2LTQ0ZDItYjMxYS1lNzdkM2I2ZDcyNTAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOA7BdwPNhpMgkZrrfVZK1MAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0OGM0ZTUxMS1mZTQwLTRiZjgtOTVkMy01MWFkZjI3OTI2YzRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoYZIfXd7MY11SFzjQUEMu6gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggIT5muVUEawOGfrqCWys/Apf1Ekuk8/73yjC7a/a5CfKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOBfyizuH5LbjZfn2zz5ZAYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBdHoSyYPrSyeocZjPGOzlia6pVGyz1xP7Ue1EX866R5ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR7iZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjkwYzFkYzQxLWRkYTYtNDRkMi1iMzFhLWU3N2QzYjZkNzI1MC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjM1Mzk1ODAyLTY3ZjctNGYyMS04NTIxLWE0MDQ0OThlOGYwMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAhPma5VQRrA4Z+uoJbKz8Cl/USS6Tz/vfKMLtr9rkJ8qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggJa3Ef7LaplrV83N1goeQoVsuTtzLXiws2e1xTcby/XWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggJY1NIi+LGSBO4QqZZ0bOG4DwIpjYtH3awajnB+H9BKV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHKGW/0rgByV6nnveLEId1OE8qNGQA6Yedsx2fUQRWPOY5fPuOI6v7WIlXXZz5raOk9Ry1ClmknH6KpJUE4iHUI=</c2pa:manifest></metadata></svg>
