@@ -1,1 +1,74 @@
 @import "tailwindcss";
+
+@theme {
+  /* Brand & Accent Colors (DESIGN.md) */
+  --color-brand-indigo: #6D4AFF;
+  --color-brand-indigo-deep: #5B3CE0;
+  --color-brand-mint: #3DCB9A;
+  --color-brand-coral: #F0668F;
+  --color-brand-yellow: #F2D03B;
+  --color-brand-lilac: #B77CF0;
+
+  /* Surfaces & Neutrals */
+  --color-canvas-lavender: #F4F5FB;
+  --color-surface-ice: #FDFCFF;
+  --color-surface: #F4F5FB;
+  --color-on-surface: #1C1A29;
+  --color-surface-variant: #EFF0F6;
+  --color-on-surface-variant: #484556;
+  --color-outline: #797588;
+  --color-outline-variant: #E1E2E8;
+  --color-neutral-90: #E1E2E8;
+  --color-neutral-95: #EFF0F6;
+
+  /* Semantic Roles */
+  --color-primary: #5D36EF;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #E5DEFF;
+  --color-on-primary-container: #1B0063;
+  --color-secondary: #006C4E;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #BDFFDF;
+  --color-on-secondary-container: #002115;
+  --color-tertiary: #A92F59;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #FFECEF;
+  --color-on-tertiary-container: #3F0019;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFEDEA;
+  --color-on-error-container: #410002;
+  --color-warning-10: #221B00;
+  --color-warning-40: #6F5D00;
+  --color-warning-95: #FFF0C2;
+
+  /* Typography */
+  --font-sans: "Lato", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Soft UI / Neumorphic Shadows */
+  --shadow-soft-card:
+    0 12px 32px rgba(91, 60, 224, 0.08),
+    0 -2px 8px rgba(255, 255, 255, 0.9);
+  --shadow-soft-input:
+    inset 3px 4px 9px rgba(91, 60, 224, 0.09),
+    inset -3px -4px 8px rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(91, 60, 224, 0.04);
+  --shadow-soft-input-focus:
+    inset 2px 2px 5px rgba(91, 60, 224, 0.06),
+    0 0 0 3px rgba(109, 74, 255, 0.16);
+  --shadow-soft-input-error:
+    inset 2px 2px 5px rgba(186, 26, 26, 0.06),
+    0 0 0 3px rgba(186, 26, 26, 0.16);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas-lavender);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
