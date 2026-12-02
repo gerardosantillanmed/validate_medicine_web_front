@@ -11,6 +11,15 @@ export const useLogin = () => {
         e.preventDefault();
         console.log('Email:', email);
         console.log('Password:', password);
+
+        if (email === 'gerardo@gmail.com' || !password) {
+            setError('Por favor, completa todos los campos.');
+            return;
+        }
+
+        setLoading(true);
+        setError('');
+
     };
 
     return {

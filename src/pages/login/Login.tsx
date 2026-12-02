@@ -1,11 +1,12 @@
 import pildoras from "../../assets/images/pildoras-medicas.svg";
+import { AppAlert } from "../../components/AppAlert";
 import { AppTextField } from "../../components/AppTextField";
 import { LockIcon, MailIcon } from "../../components/icons";
 import { useLogin } from "./useLogin";
 
 export function Login() {
 
-    const { email, setEmail, password, setPassword, handleSubmit } = useLogin();
+    const { email, setEmail, password, setPassword, error, handleSubmit } = useLogin();
 
     return (
 
@@ -65,7 +66,7 @@ export function Login() {
                         </button>
 
                     </form>
-
+                    <AppAlert message={error} variant="error" />
                 </div>
             </div>
 
