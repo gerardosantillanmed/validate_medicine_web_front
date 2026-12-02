@@ -1,12 +1,16 @@
 import pildoras from "../../assets/images/pildoras-medicas.svg";
 import { AppTextField } from "../../components/AppTextField";
 import { LockIcon, MailIcon } from "../../components/icons";
+import { useLogin } from "./useLogin";
 
 export function Login() {
+
+    const { email, setEmail, password, setPassword, handleSubmit } = useLogin();
+
     return (
 
         <div className="grid grid-cols-5 min-h-screen">
-            
+
             {/* Lado izquierdo: 2/5 */}
             <div className="col-span-2 bg-brand-indigo flex items-center justify-center">
                 <div className="flex w-full flex-col gap-5 rounded-3xl p-6 sm:p-7">
@@ -34,23 +38,33 @@ export function Login() {
                             Ingresa tus credenciales para continuar con tu jornada clínica.
                         </p>
                     </header>
-                    <AppTextField
-                        label="Correo electrónico"
-                        type="email"
-                        placeholder="sofia.mendoza@medicontrol.mx"
-                        leftIcon={<MailIcon />}
-                        required
-                    />
-                    <AppTextField
-                        label="Contraseña"
-                        type="password"
-                        placeholder="••••••••••••"
-                        leftIcon={<LockIcon />}
-                        required
-                    />
-                    <button className="mt-2 rounded-lg bg-brand-indigo px-4 py-3 font-sans text-sm font-semibold leading-5 text-on-brand focus:outline-none focus:ring-2 focus:ring-brand-indigo/50">
-                        Iniciar sesión
-                    </button>
+                    <form
+                        onSubmit={handleSubmit}
+                        className="flex w-full max-w-sm flex-col gap-6"
+                    >
+                        <AppTextField
+                            label="Correo electrónico"
+                            type="email"
+                            placeholder="sofia.mendoza@medicontrol.mx"
+                            leftIcon={<MailIcon />}
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
+                        <AppTextField
+                            label="Contraseña"
+                            type="password"
+                            placeholder="••••••••••••"
+                            leftIcon={<LockIcon />}
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                        <button className="mt-2 rounded-lg bg-brand-indigo px-4 py-3 font-sans text-sm font-semibold leading-5 text-on-brand focus:outline-none focus:ring-2 focus:ring-brand-indigo/50">
+                            Iniciar sesión
+                        </button>
+
+                    </form>
 
                 </div>
             </div>
