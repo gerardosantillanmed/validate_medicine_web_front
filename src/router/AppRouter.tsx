@@ -4,11 +4,13 @@ import { Login } from "../pages/login/Login";
 
 const loginRoute: RouteObject = {
     path: "/login",
+    caseSensitive: true,
     element: <Login />
 };
 
 const dashboardRoute: RouteObject = {
     path: "/dashboard",
+    caseSensitive: true,
     element: <Dashboard />
 }
 
