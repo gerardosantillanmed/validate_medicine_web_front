@@ -32,7 +32,7 @@ export const useLogin = () => {
                 return;
             }
 
-            navigate("/dashboard", { replace: true });
+            navigate("/usuarios", { replace: true });
         } catch {
             setError('No se pudo conectar con el servidor. Inténtalo de nuevo.');
         } finally {

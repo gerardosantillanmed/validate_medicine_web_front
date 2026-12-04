@@ -5,12 +5,13 @@ import {
     type RouteObject
 } from "react-router";
 
-import { Dashboard } from "../pages/dashboard/Dashboard";
 import { Login } from "../pages/login/Login";
 
+import { DashboardLayout } from "../components/layouts/DashboardLayout";
+import { Medicines } from "../pages/medicines/Medicines";
+import { Users } from "../pages/users/Users";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { PublicOnlyRoute } from "./PublicOnlyRoute";
-import { DashboardLayout } from "../components/layouts/DashboardLayout";
 
 
 
@@ -22,24 +23,24 @@ const loginRoute: RouteObject = {
 };
 
 // Páginas privadas
-const dashboardRoute: RouteObject = {
-    path: "/dashboard",
+const usersRoute: RouteObject = {
+    path: "/usuarios",
     caseSensitive: true,
-    element: <Dashboard />
+    element: <Users />
 };
 
-const medicamentosRoute: RouteObject = {
+const medicinesRoute: RouteObject = {
     path: "/medicamentos",
     caseSensitive: true,
-    element: <div />
+    element: <Medicines />
 };
 
 // Layout de páginas privadas
 const dashboardLayoutRoute: RouteObject = {
     element: <DashboardLayout />,
     children: [
-        dashboardRoute,
-        medicamentosRoute
+        usersRoute,
+        medicinesRoute
     ]
 };
 

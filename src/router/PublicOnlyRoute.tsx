@@ -6,5 +6,5 @@ export function PublicOnlyRoute() {
     const { session, loading } = useSession();
 
     if (loading) return <p>Cargando...</p>;
-    return session ? <Navigate to="/dashboard" replace /> : <Outlet />;
+    return session ? <Navigate to="/usuarios" replace /> : <Outlet />;
 }
