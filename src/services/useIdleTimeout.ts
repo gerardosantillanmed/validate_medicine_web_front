@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { supabase } from "./Supabase";
 
-const IDLE_TIMEOUT = 5 * 60 * 1000;
+const IDLE_TIMEOUT = 50 * 60 * 1000;
 
 export const useIdleTimeout = (isAuthenticated: boolean) => {
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);

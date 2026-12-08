@@ -1,7 +1,12 @@
+import { UsersForm } from "./Components/UsersForm";
+import { UsersLayout } from "./Components/UsersLayout";
+import { UsersList } from "./Components/UsersList";
+
 export function Users() {
     return (
-        <div>
-            <h1>Panel de usuarios</h1>
-        </div>
-    )
+        <UsersLayout
+            list={<UsersList />}
+            form={<UsersForm />}
+        />
+    );
 }
