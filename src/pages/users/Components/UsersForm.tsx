@@ -1,7 +1,22 @@
-import { AppTextField } from "../../../components/AppTextField"
-import { LockIcon, MailIcon } from "../../../components/icons"
+import type { SubmitEvent } from "react";
+import { AppTextField } from "../../../components/AppTextField";
+import { LockIcon, MailIcon } from "../../../components/icons";
 
-export function UsersForm() {
+interface UsersFormProps {
+    name: string;
+    setName: (value: string) => void;
+    fullName: string;
+    setFullName: (value: string) => void;
+    email: string;
+    setEmail: (value: string) => void;
+    password: string;
+    setPassword: (value: string) => void;
+    handleSubmit: (e: SubmitEvent<HTMLFormElement>) => Promise<void>;
+}
+
+export function UsersForm(
+    { name, setName, fullName, setFullName, email, setEmail, password, setPassword, handleSubmit }: UsersFormProps
+) {
     return (
         <div className="flex w-full flex-col gap-5 rounded-3xl bg-surface-ice shadow-soft-card sm:p-7" >
             <header className="flex flex-col">
@@ -14,6 +29,7 @@ export function UsersForm() {
             </header>
 
             <form
+                onSubmit={handleSubmit}
                 className="flex w-full flex-col gap-6"
             >
                 <AppTextField
@@ -22,6 +38,8 @@ export function UsersForm() {
                     placeholder="Sofía Mendoza"
                     leftIcon={<MailIcon />}
                     required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                 />
                 <AppTextField
                     label="Apellidos"
@@ -29,6 +47,8 @@ export function UsersForm() {
                     placeholder="Mendoza García"
                     leftIcon={<MailIcon />}
                     required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
                 />
                 <AppTextField
                     label="Correo electrónico"
@@ -36,6 +56,8 @@ export function UsersForm() {
                     placeholder="sofia.mendoza@medicontrol.mx"
                     leftIcon={<MailIcon />}
                     required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                 />
                 <AppTextField
                     label="Contraseña"
@@ -43,6 +65,8 @@ export function UsersForm() {
                     placeholder="••••••••••••"
                     leftIcon={<LockIcon />}
                     required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                 />
                 <div className="grid grid-cols-2 gap-6">
                     <button
