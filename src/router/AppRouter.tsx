@@ -13,8 +13,6 @@ import { Users } from "../pages/users/Users";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { PublicOnlyRoute } from "./PublicOnlyRoute";
 
-
-
 // Rutas públicas
 const loginRoute: RouteObject = {
     path: "/login",

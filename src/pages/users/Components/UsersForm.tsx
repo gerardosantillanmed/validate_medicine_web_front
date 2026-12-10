@@ -70,7 +70,7 @@ export function UsersForm(
                 />
                 <div className="grid grid-cols-2 gap-6">
                     <button
-                        type="submit"
+                        type="button"
                         className="text-white mt-2 rounded-lg bg-brand-indigo px-4 py-3 font-sans text-sm font-semibold leading-5 text-on-brand focus:outline-none focus:ring-2 focus:ring-brand-indigo/50 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         Cancelar
