@@ -4,3 +4,31 @@ export const supabase = createClient(
   import.meta.env.VITE_SUPABASE_URL,
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 );
+
+export const supabaseServices = () => {
+
+  const addUser = async (firstName: string, lastName: string, email: string) => {
+    const { data, error } = await supabase.functions.invoke('create-user-with-roles', {
+      body: {
+        first_name: firstName,
+        last_name: lastName,
+        email: email,
+        roles: ["chemist"]
+      }
+    })
+    return { data, error }
+  }
+
+  const signUpUser = async (email: string, password: string) => {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password
+    });
+    return { data, error };
+  }
+
+  return {
+    addUser,
+    signUpUser
+  }
+}

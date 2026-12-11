@@ -1,45 +1,87 @@
 import type { SubmitEvent } from "react";
 import { useState } from "react";
-import { supabase } from "../../services/Supabase";
+import { supabaseServices } from "../../services/Supabase";
 
 export const useUsers = () => {
-
-    const [name, setName] = useState('')
-    const [fullName, setFullName] = useState('')
-    const [email, setEmail] = useState('')
-    const [password, setPassword] = useState('')
+    const [name, setName] = useState("");
+    const [fullName, setFullName] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
     const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        console.log('Name:', name);
-        console.log('Full Name:', fullName);
-        console.log('Email:', email);
-        console.log('Password:', password);
+        setLoading(true);
+        setErrorMsg(null);
 
-        try {
-            const { error } = await supabase.auth.signUp({
-                email: email,
-                password: password,
-                options: {
-                    data: {
-                        name: name,
-                        full_name: fullName,
-                    },
-                },
-            });
+        const firstName = name.trim()
+        const lastName = fullName.trim()
 
-            if (error) {
-                console.error('Sign Up Error:', error);
-            } else {
-                console.log('Sign Up Success');
-            }
-        } catch (error) {
-            console.error('Error during sign up:', error);
-        } finally {
-            // Any cleanup or final steps can be done here
+        if (!firstName || !lastName || !email.trim()) {
+            setErrorMsg("Nombre, apellidos y correo son obligatorios");
+            setLoading(false);
+            return;
         }
+        
+        try {
 
+            const { error: signUpError } = await supabaseServices().signUpUser(email, password);
+
+            if (signUpError) {
+                setErrorMsg(signUpError.message);
+                return;
+            }
+
+            const { error: addUserError } = await supabaseServices().addUser(
+                firstName,
+                lastName,
+                email
+            )
+
+            if (addUserError) {
+                setErrorMsg(addUserError.message);
+                return;
+            }
+
+            cleanForm()
+
+        } catch (err) {
+            console.error("Unexpected error:", err);
+            setErrorMsg(
+                err instanceof Error ? err.message : "Unexpected error occurred"
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    function splitFullName(fullName: string): { firstName: string; lastName: string } {
+        const parts = fullName.trim().split(/\s+/);
+        const firstName = parts[0] || "";
+        const lastName = parts.slice(1).join(" ") || "";
+        return { firstName, lastName };
     }
 
-    return { name, setName, fullName, setFullName, email, setEmail, password, setPassword, handleSubmit }
-}
+    function cleanForm() {
+        setName("");
+        setFullName("");
+        setEmail("");
+        setPassword("");
+        setErrorMsg(null);
+    }
+
+    return {
+        name,
+        setName,
+        fullName,
+        setFullName,
+        email,
+        setEmail,
+        password,
+        setPassword,
+        loading,
+        errorMsg,
+        handleSubmit,
+    };
+};
