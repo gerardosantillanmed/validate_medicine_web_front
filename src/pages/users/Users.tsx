@@ -9,7 +9,7 @@ export function Users() {
 
     return (
         <UsersLayout
-            list={<UsersList />}
+            list={<UsersList users={user.users} loading={user.usersLoading} error={user.usersError} />}
             form={
                 <UsersForm {...user} />
             }

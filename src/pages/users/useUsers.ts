@@ -1,6 +1,6 @@
 import type { SubmitEvent } from "react";
-import { useState } from "react";
-import { supabaseServices } from "../../services/Supabase";
+import { useCallback, useEffect, useState } from "react";
+import { supabaseServices, type UserWithRoles } from "../../services/Supabase";
 
 export const useUsers = () => {
     const [name, setName] = useState("");
@@ -9,6 +9,20 @@ export const useUsers = () => {
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
     const [errorMsg, setErrorMsg] = useState<string | null>(null);
+    const [users, setUsers] = useState<UserWithRoles[]>([]);
+    const [usersLoading, setUsersLoading] = useState(true);
+    const [usersError, setUsersError] = useState<string | null>(null);
+
+    const loadUsers = useCallback(async () => {
+        const { users, error } = await supabaseServices().listUsers();
+        setUsersError(error ? error.message : null);
+        if (!error) setUsers(users);
+        setUsersLoading(false);
+    }, []);
+
+    useEffect(() => {
+        loadUsers();
+    }, [loadUsers]);
 
     const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -45,6 +59,7 @@ export const useUsers = () => {
             }
 
             cleanForm()
+            loadUsers()
 
         } catch (err) {
             console.error("Unexpected error:", err);
@@ -55,13 +70,6 @@ export const useUsers = () => {
             setLoading(false);
         }
     };
-
-    function splitFullName(fullName: string): { firstName: string; lastName: string } {
-        const parts = fullName.trim().split(/\s+/);
-        const firstName = parts[0] || "";
-        const lastName = parts.slice(1).join(" ") || "";
-        return { firstName, lastName };
-    }
 
     function cleanForm() {
         setName("");
@@ -83,5 +91,8 @@ export const useUsers = () => {
         loading,
         errorMsg,
         handleSubmit,
+        users,
+        usersLoading,
+        usersError,
     };
 };
