@@ -1,3 +1,4 @@
+import { supabase } from "../../services/Supabase";
 
 interface TopbarProps {
     name?: string;
@@ -64,6 +65,22 @@ export function Topbar({
                         {role}
                     </p>
                 </div>
+            </button>
+
+            {/* ProtectedRoute escucha onAuthStateChange y redirige a /login */}
+            <button
+                type="button"
+                onClick={async () => {
+                    const { error } = await supabase.auth.signOut();
+                    if (error) console.error("Error cerrando sesión:", error);
+                }}
+                className="
+                    ml-2 rounded-xl px-4 py-2 font-['Lato'] text-sm
+                    font-semibold text-[#484556] transition-colors
+                    hover:bg-[#EFF0F6] hover:text-[#5D36EF]
+                "
+            >
+                Cerrar sesión
             </button>
         </header>
     );

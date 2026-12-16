@@ -16,15 +16,14 @@ export function UsersList({ users, loading, error }: UsersListProps) {
                 : null;
 
     return (
-        <div className="flex w-full flex-col gap-5 rounded-3xl bg-surface-ice p-6 shadow-soft-card sm:p-7">
-            <div className="relative overflow-x-auto">
-                <table className="w-full text-sm text-left rtl:text-right text-body">
-                    <thead className="text-sm text-heading">
+        <div className="relative w-full overflow-x-auto rounded-xl border border-outline-variant bg-surface-ice shadow-xs">
+                <table className="w-full text-sm text-left rtl:text-right text-on-surface-variant">
+                    <thead className="text-sm text-on-surface-variant bg-surface-variant border-b border-outline-variant">
                         <tr>
-                            <th scope="col" className="px-6 py-3 font-semibold">Nombre</th>
-                            <th scope="col" className="px-6 py-3 font-semibold">Correo</th>
-                            <th scope="col" className="px-6 py-3 font-semibold">Roles</th>
-                            <th scope="col" className="px-6 py-3 font-semibold">Registrado</th>
+                            <th scope="col" className="px-6 py-3 font-medium">Nombre</th>
+                            <th scope="col" className="px-6 py-3 font-medium">Correo</th>
+                            <th scope="col" className="px-6 py-3 font-medium">Roles</th>
+                            <th scope="col" className="px-6 py-3 font-medium">Registrado</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -36,8 +35,8 @@ export function UsersList({ users, loading, error }: UsersListProps) {
                             </tr>
                         ) : (
                             users.map((u) => (
-                                <tr key={u.id} className="bg-neutral-primary">
-                                    <th scope="row" className="px-6 py-4 font-medium text-heading whitespace-nowrap">
+                                <tr key={u.id} className="bg-surface-ice border-b border-outline-variant last:border-b-0 hover:bg-surface-variant">
+                                    <th scope="row" className="px-6 py-4 font-medium text-on-surface whitespace-nowrap">
                                         {u.first_name} {u.last_name}
                                     </th>
                                     <td className="px-6 py-4">{u.email}</td>
@@ -50,7 +49,6 @@ export function UsersList({ users, loading, error }: UsersListProps) {
                         )}
                     </tbody>
                 </table>
-            </div>
         </div>
     )
 }
