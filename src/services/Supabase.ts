@@ -21,13 +21,13 @@ export const supabaseServices = () => {
     return { users: data?.users ?? [], error }
   }
 
-  const addUser = async (firstName: string, lastName: string, email: string) => {
+  const addUser = async (firstName: string, lastName: string, email: string, roles: string[]) => {
     const { data, error } = await supabase.functions.invoke('create-user-with-roles', {
       body: {
         first_name: firstName,
         last_name: lastName,
         email: email,
-        roles: ["chemist"]
+        roles
       }
     })
     return { data, error }

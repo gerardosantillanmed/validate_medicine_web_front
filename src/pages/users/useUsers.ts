@@ -7,6 +7,7 @@ export const useUsers = () => {
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [roles, setRoles] = useState<string[]>([]);
     const [loading, setLoading] = useState(false);
     const [errorMsg, setErrorMsg] = useState<string | null>(null);
     const [users, setUsers] = useState<UserWithRoles[]>([]);
@@ -37,6 +38,13 @@ export const useUsers = () => {
             setLoading(false);
             return;
         }
+
+        // Validate before signUp so no auth user is created without roles
+        if (roles.length === 0) {
+            setErrorMsg("Selecciona al menos un rol");
+            setLoading(false);
+            return;
+        }
         
         try {
 
@@ -50,7 +58,8 @@ export const useUsers = () => {
             const { error: addUserError } = await supabaseServices().addUser(
                 firstName,
                 lastName,
-                email
+                email,
+                roles
             )
 
             if (addUserError) {
@@ -71,11 +80,15 @@ export const useUsers = () => {
         }
     };
 
+    const toggleRole = (role: string) =>
+        setRoles((prev) => prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role]);
+
     function cleanForm() {
         setName("");
         setFullName("");
         setEmail("");
         setPassword("");
+        setRoles([]);
         setErrorMsg(null);
     }
 
@@ -88,6 +101,8 @@ export const useUsers = () => {
         setEmail,
         password,
         setPassword,
+        roles,
+        toggleRole,
         loading,
         errorMsg,
         handleSubmit,

@@ -11,11 +11,13 @@ interface UsersFormProps {
     setEmail: (value: string) => void;
     password: string;
     setPassword: (value: string) => void;
+    roles: string[];
+    toggleRole: (role: string) => void;
     handleSubmit: (e: SubmitEvent<HTMLFormElement>) => Promise<void>;
 }
 
 export function UsersForm(
-    { name, setName, fullName, setFullName, email, setEmail, password, setPassword, handleSubmit }: UsersFormProps
+    { name, setName, fullName, setFullName, email, setEmail, password, setPassword, roles, toggleRole, handleSubmit }: UsersFormProps
 ) {
     return (
         <div className="flex w-full flex-col gap-5 rounded-3xl bg-surface-ice shadow-soft-card sm:p-7" >
@@ -68,6 +70,21 @@ export function UsersForm(
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                 />
+                <fieldset className="flex flex-grid gap-10">
+                    <legend className="font-sans text-sm font-semibold text-on-surface">Roles</legend>
+
+                    {[["chemist", "Químico"], ["manager", "Manager"]].map(([value, label]) => (
+                        <label key={value} className="flex items-center gap-2 font-sans text-sm text-on-surface">
+                            <input
+                                type="checkbox"
+                                checked={roles.includes(value)}
+                                onChange={() => toggleRole(value)}
+                            />
+                            {label}
+                        </label>
+                    ))}
+                    
+                </fieldset>
                 <div className="grid grid-cols-2 gap-6">
                     <button
                         type="button"
