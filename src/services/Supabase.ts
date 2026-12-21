@@ -14,7 +14,42 @@ export interface UserWithRoles {
   roles: string[];
 }
 
+export type RiskLevel = "green" | "yellow" | "red";
+
+export interface Medication {
+  id: number;
+  name: string;
+}
+
+export interface MedicationWithInteractions extends Medication {
+  interactions: (Medication & { risk: RiskLevel; description: string | null })[];
+}
+
+export interface NewInteraction {
+  medication_id: number;
+  risk: RiskLevel;
+  description?: string;
+}
+
 export const supabaseServices = () => {
+
+  // These edge functions only accept GET; invoke defaults to POST
+  const listMedicationsWithInteractions = async () => {
+    const { data, error } = await supabase.functions.invoke<MedicationWithInteractions[]>('get-medication-with-interaction', { method: 'GET' })
+    return { medications: data ?? [], error }
+  }
+
+  const listMedications = async () => {
+    const { data, error } = await supabase.functions.invoke<Medication[]>('get-medications', { method: 'GET' })
+    return { medications: data ?? [], error }
+  }
+
+  const addMedication = async (name: string, interactions: NewInteraction[]) => {
+    const { data, error } = await supabase.functions.invoke<{ id: number }>('add-medications', {
+      body: { name, interactions }
+    })
+    return { data, error }
+  }
 
   const listUsers = async () => {
     const { data, error } = await supabase.functions.invoke<{ users: UserWithRoles[] }>('list-users')
@@ -44,6 +79,9 @@ export const supabaseServices = () => {
   return {
     addUser,
     signUpUser,
-    listUsers
+    listUsers,
+    listMedicationsWithInteractions,
+    listMedications,
+    addMedication
   }
 }
