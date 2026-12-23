@@ -13,6 +13,7 @@ export function Medicines() {
                     medications={medicines.medications}
                     loading={medicines.medicationsLoading}
                     error={medicines.medicationsError}
+                /* variant="modal" */
                 />
             }
             form={<MedicinesForm {...medicines} />}
