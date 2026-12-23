@@ -14,8 +14,24 @@ export interface InteractionRow {
     description: string;
 }
 
+/** Form values as typed; converted to NewPresentation on submit. */
+export interface PresentationRow {
+    key: string;
+    clave: string;
+    form: string;
+    routes: string;
+    strength: string;
+    max_daily_mg: string;
+    max_unit_mg: string;
+    unit_price: string;
+}
+
+const toNumber = (value: string) => (value === "" ? undefined : Number(value));
+
 export const useMedicines = () => {
     const [name, setName] = useState("");
+    const [category, setCategory] = useState("");
+    const [presentations, setPresentations] = useState<PresentationRow[]>([]);
     const [interactions, setInteractions] = useState<InteractionRow[]>([]);
     const [loading, setLoading] = useState(false);
     const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -52,6 +68,18 @@ export const useMedicines = () => {
     const removeInteraction = (id: number) =>
         setInteractions((prev) => prev.filter((i) => i.medication_id !== id));
 
+    const addPresentation = () =>
+        setPresentations((prev) => [...prev, {
+            key: crypto.randomUUID(), clave: "", form: "", routes: "", strength: "",
+            max_daily_mg: "", max_unit_mg: "", unit_price: "",
+        }]);
+
+    const updatePresentation = (key: string, patch: Partial<PresentationRow>) =>
+        setPresentations((prev) => prev.map((p) => (p.key === key ? { ...p, ...patch } : p)));
+
+    const removePresentation = (key: string) =>
+        setPresentations((prev) => prev.filter((p) => p.key !== key));
+
     const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         setErrorMsg(null);
@@ -62,16 +90,41 @@ export const useMedicines = () => {
             return;
         }
 
+        const newPresentations = presentations.map((p) => ({
+            clave: p.clave.trim(),
+            form: p.form.trim(),
+            routes: p.routes.split(",").map((r) => r.trim().toLowerCase()).filter(Boolean),
+            strength: p.strength.trim(),
+            max_daily_mg: toNumber(p.max_daily_mg),
+            max_unit_mg: toNumber(p.max_unit_mg),
+            unit_price: toNumber(p.unit_price),
+        }));
+        // Same rules as the medication_presentations constraints
+        if (newPresentations.some((p) => !p.clave || !p.form || !p.strength || p.routes.length === 0)) {
+            setErrorMsg("Cada presentación necesita clave, forma, vías y concentración");
+            return;
+        }
+        if (newPresentations.some((p) => p.max_daily_mg === 0 || p.max_unit_mg === 0)) {
+            setErrorMsg("Las dosis máximas deben ser mayores que 0");
+            return;
+        }
+        if (newPresentations.some((p) => p.max_unit_mg !== undefined && p.max_daily_mg !== undefined && p.max_unit_mg > p.max_daily_mg)) {
+            setErrorMsg("La dosis máxima por toma no puede superar la dosis máxima diaria");
+            return;
+        }
+
         setLoading(true);
         try {
-            const { error } = await supabaseServices().addMedication(
-                medName,
-                interactions.map(({ medication_id, risk, description }) => ({
+            const { error } = await supabaseServices().addMedication({
+                name: medName,
+                category: category.trim() || undefined,
+                interactions: interactions.map(({ medication_id, risk, description }) => ({
                     medication_id,
                     risk,
                     description: description.trim() || undefined,
-                }))
-            );
+                })),
+                presentations: newPresentations,
+            });
 
             if (error) {
                 setErrorMsg(error.message);
@@ -90,6 +143,8 @@ export const useMedicines = () => {
 
     function cleanForm() {
         setName("");
+        setCategory("");
+        setPresentations([]);
         setInteractions([]);
         setErrorMsg(null);
     }
@@ -97,6 +152,12 @@ export const useMedicines = () => {
     return {
         name,
         setName,
+        category,
+        setCategory,
+        presentations,
+        addPresentation,
+        updatePresentation,
+        removePresentation,
         catalog,
         interactions,
         addInteraction,

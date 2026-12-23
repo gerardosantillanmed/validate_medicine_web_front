@@ -102,13 +102,15 @@ export function MedicinesList({ medications, loading, error, variant = "accordio
                 <thead className="text-sm text-on-surface-variant bg-surface-variant border-b border-outline-variant">
                     <tr>
                         <th scope="col" className="px-6 py-3 font-medium">Medicamento</th>
+                        <th scope="col" className="px-6 py-3 font-medium">Categoría</th>
+                        <th scope="col" className="px-6 py-3 font-medium">Presentación</th>
                         <th scope="col" className="px-6 py-3 font-medium text-right">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
                     {message ? (
                         <tr>
-                            <td colSpan={2} className={`px-6 py-4 ${error && !loading ? "text-red-600" : ""}`}>
+                            <td colSpan={4} className={`px-6 py-4 ${error && !loading ? "text-red-600" : ""}`}>
                                 {message}
                             </td>
                         </tr>
@@ -122,7 +124,13 @@ export function MedicinesList({ medications, loading, error, variant = "accordio
                                         <th scope="row" className="px-6 py-4 font-medium text-on-surface whitespace-nowrap">
                                             {m.name}
                                         </th>
-                                        <td className="px-6 py-2 text-right">
+                                        <td className="px-6 py-4">{m.category ?? "—"}</td>
+                                        <td className="px-6 py-4">
+                                            {m.presentations.length === 0
+                                                ? "—"
+                                                : m.presentations.map((p) => <p key={p.id}>{p.form} · {p.strength}</p>)}
+                                        </td>
+                                        <td className="px-6 py-2 text-right whitespace-nowrap">
                                             <button
                                                 type="button"
                                                 disabled={!hasInteractions}
@@ -148,7 +156,7 @@ export function MedicinesList({ medications, loading, error, variant = "accordio
                                     </tr>
                                     {expanded && (
                                         <tr className="border-b border-outline-variant bg-surface-ice last:border-b-0">
-                                            <td colSpan={2} className="px-6 pb-5 pt-1">
+                                            <td colSpan={4} className="px-6 pb-5 pt-1">
                                                 <InteractionGroups medication={m} />
                                             </td>
                                         </tr>

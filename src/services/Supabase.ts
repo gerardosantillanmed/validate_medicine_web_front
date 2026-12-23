@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, FunctionsHttpError } from "@supabase/supabase-js";
 
 export const supabase = createClient(
   import.meta.env.VITE_SUPABASE_URL,
@@ -23,12 +23,31 @@ export interface Medication {
 
 export interface MedicationWithInteractions extends Medication {
   interactions: (Medication & { risk: RiskLevel; description: string | null })[];
+  category: string | null;
+  presentations: { id: number; form: string; strength: string }[];
 }
 
 export interface NewInteraction {
   medication_id: number;
   risk: RiskLevel;
   description?: string;
+}
+
+export interface NewPresentation {
+  clave: string;
+  form: string;
+  routes: string[];
+  strength: string;
+  max_daily_mg?: number;
+  max_unit_mg?: number;
+  unit_price?: number;
+}
+
+export interface NewMedication {
+  name: string;
+  category?: string;
+  interactions?: NewInteraction[];
+  presentations?: NewPresentation[];
 }
 
 export const supabaseServices = () => {
@@ -44,10 +63,15 @@ export const supabaseServices = () => {
     return { medications: data ?? [], error }
   }
 
-  const addMedication = async (name: string, interactions: NewInteraction[]) => {
+  const addMedication = async (medication: NewMedication) => {
     const { data, error } = await supabase.functions.invoke<{ id: number }>('add-medications', {
-      body: { name, interactions }
+      body: medication
     })
+    // On non-2xx, error.message is generic; the real reason comes in the body as { error }
+    if (error instanceof FunctionsHttpError) {
+      const body = await error.context.json().catch(() => null)
+      if (body?.error) error.message = body.error
+    }
     return { data, error }
   }
 
