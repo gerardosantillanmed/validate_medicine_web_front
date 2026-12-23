@@ -1,4 +1,4 @@
-import { UsersLayout } from "../users/Components/UsersLayout";
+import { MedicinesLayout } from "./Components/MedicinesLayout";
 import { MedicinesForm } from "./Components/MedicinesForm";
 import { MedicinesList } from "./Components/MedicinesList";
 import { useMedicines } from "./useMedicines";
@@ -7,7 +7,7 @@ export function Medicines() {
     const medicines = useMedicines();
 
     return (
-        <UsersLayout
+        <MedicinesLayout
             list={
                 <MedicinesList
                     medications={medicines.medications}
