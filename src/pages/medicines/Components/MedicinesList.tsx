@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import type { MedicationWithInteractions, RiskLevel } from "../../../services/Supabase";
-import { InteractionsIcon } from "../../../components/icons";
+import { EditIcon, InteractionsIcon } from "../../../components/icons";
 
 export const RISK_LABELS: Record<RiskLevel, string> = {
     green: "Bajo",
@@ -135,6 +135,14 @@ export function MedicinesList({ medications, loading, error, variant = "accordio
                                                 className={`inline-flex size-9 cursor-pointer items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-variant hover:text-on-surface disabled:cursor-not-allowed disabled:opacity-40 ${expanded ? "bg-surface-variant text-on-surface" : ""}`}
                                             >
                                                 <InteractionsIcon className="size-5" />
+                                            </button>
+                                            <button
+                                                type="button"
+                                                aria-label={`Editar ${m.name}`}
+                                                title="Editar"
+                                                className="ml-1 inline-flex size-9 cursor-pointer items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-variant hover:text-on-surface"
+                                            >
+                                                <EditIcon className="size-5" />
                                             </button>
                                         </td>
                                     </tr>
